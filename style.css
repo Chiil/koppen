@@ -1,5 +1,8 @@
 * { box-sizing: border-box; }
 
+/* Base text size; all sizes in rem follow it. */
+html { font-size: 95%; }
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -70,7 +73,7 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 
 /* The mouse readout keeps to one line, so that the map below never moves; a zone name that does not fit ends in "...". */
 .hover {
-  display: flex; align-items: center; gap: 7px; min-height: 2em; color: #555; font-size: 0.925rem;
+  display: flex; align-items: center; gap: 7px; min-height: 2em; color: #555;
   flex: 1 1 320px; min-width: 0; white-space: nowrap; overflow: hidden;
 }
 .hover > * { flex: none; }

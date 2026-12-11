@@ -150,11 +150,12 @@ function drawChart(clim) {
   const tLow = Math.min(-20, 10 * Math.floor(Tmin / 10));
   const pHigh = Math.max(400, 100 * Math.ceil(Pmax / 100));
 
-  // Same font as the page: 14px for ticks and tooltips (like the legend), 15px for the axis titles.
+  // Same font as the page: 0.9 rem for ticks and tooltips (like the legend below the chart), 1 rem for the axis titles.
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-  Chart.defaults.font.size = 14;
+  Chart.defaults.font.size = 0.9 * rem;
   Chart.defaults.color = '#1d2330';
-  const axisTitle = text => ({ display: true, text, font: { size: 15, weight: '600' } });
+  const axisTitle = text => ({ display: true, text, font: { size: rem, weight: '600' } });
 
   const options = {
     responsive: true, maintainAspectRatio: false, animation: { duration: 300 }, locale: t('locale'),
