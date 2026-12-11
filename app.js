@@ -195,7 +195,7 @@ function buildChartLegend() {
              stroke-dasharray="${src.dash.join(' ')}"/></svg>`
         : `<span class="cl-bar" style="background:${src.bar}"></span>`;
       const b = document.createElement('button');
-      b.innerHTML = `${sample}<span>${tr(src, 'name')}</span>`;
+      b.innerHTML = `${sample}<span class="full">${tr(src, 'name')}</span><span class="short">${tr(src, 'short')}</span>`;
       b.onclick = () => {
         if (!chart) return;
         const n = row * SOURCES.length + s;  // dataset order in drawChart: 3 lines, then 3 bars

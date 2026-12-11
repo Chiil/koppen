@@ -112,7 +112,7 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 .reset-button:hover { background: #e6eefa; }
 .swatch {
   display: inline-block; width: 1.4em; height: 1.4em; border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.4); vertical-align: middle;
+  border: 1px solid rgba(0, 0, 0, 0.4); vertical-align: middle; flex: none;  /* never squeezed */
 }
 
 .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -138,6 +138,15 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 .chart-legend button.off { opacity: 0.35; text-decoration: line-through; }
 .chart-legend svg { flex: none; }
 .cl-bar { flex: none; width: 36px; height: 12px; border: 1px solid #333; }
+.chart-legend .short { display: none; }
+/* Phones: the row title on its own line, then the three entries with the sample above the short name. */
+@media (max-width: 600px) {
+  .chart-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 4px; }
+  .cl-label { grid-column: 1 / -1; margin-top: 6px; }
+  .chart-legend button { flex-direction: column; gap: 3px; text-align: center; }
+  .chart-legend .full { display: none; }
+  .chart-legend .short { display: inline; }
+}
 
 .note { font-size: 0.9rem; color: #555; margin-bottom: 0; }
 
@@ -160,7 +169,7 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 
 /* Four columns (A and B, C, D, E); long names wrap within their column. On narrow screens the columns wrap. */
 #legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; align-items: start; gap: 16px 14px; }
-@media (max-width: 760px) { #legend { display: flex; flex-wrap: wrap; } }
+@media (max-width: 760px) { #legend { display: flex; flex-direction: column; } .legend-pair { flex-direction: column; gap: 16px; } }
 .legend-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .legend-pair { display: flex; gap: 14px; min-width: 0; }  /* the A/B column stretches to the height of C */
 .legend-pair > .legend-col:first-child { justify-content: space-between; }
