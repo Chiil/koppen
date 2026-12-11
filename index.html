@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate zones of the world</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="title-row">
+    <h1 data-i18n="title">Climate zones of the world</h1>
+    <div class="lang-switch" role="group" aria-label="Language / Taal">
+      <button data-lang="nl" lang="nl" title="Nederlands">NL</button>
+      <button data-lang="en" lang="en" title="English">EN</button>
+    </div>
+  </div>
+  <p class="lead" data-i18n="page.lead">
+    Is it hot or cold where you live? Wet or dry? Does it rain all year, or only in summer?
+    The <b>Köppen-Geiger climate classification</b> puts every place on Earth into a climate zone, based on just two things:
+    the <b>temperature</b> and the <b>precipitation</b> (rain and snow) in each month of the year.
+  </p>
+</header>
+
+<main>
+  <section class="intro collapsible" id="intro">
+    <div>
+      <h2 data-i18n="page.introTitle">Measured or simulated?</h2>
+      <p data-i18n="page.intro">
+        You can look at three maps. <b>Observations</b> are based on measurements at weather stations and from satellites.
+        <b>ICON</b> and <b>IFS</b> are two <b>climate models</b>: computer programs that simulate the weather of the whole planet,
+        using the laws of physics. These two models are very detailed: they compute the weather on a grid of boxes only about
+        5 km wide. If a model is good, its map looks like the map of the observations.
+      </p>
+    </div>
+    <div>
+      <h2 data-i18n="page.howTitle">How to use this map</h2>
+      <ol data-i18n="page.how">
+        <li>Choose a map with the buttons.</li>
+        <li>Move your mouse over the map to see the climate zone.</li>
+        <li><b>Click</b> anywhere on land to see the temperature and precipitation over the year.</li>
+        <li>Does a model get your town right? And if not, is it too warm, too cold, too wet or too dry?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="map-section collapsible" id="map-box">
+    <h2 class="fold-only" data-i18n="page.mapTitle">World map</h2>
+    <div class="toolbar">
+      <div class="switch" role="group" aria-label="Choose a map">
+        <button data-source="0" class="active">Observations</button>
+        <button data-source="1">ICON model</button>
+        <button data-source="2">IFS model</button>
+      </div>
+      <div class="hover" id="hover" data-i18n="page.hover">Move your mouse over the map</div>
+    </div>
+    <div id="map"></div>
+    <div class="places">
+      <span data-i18n="page.tryPlaces">Try these places:</span>
+      <span id="place-buttons"></span>
+      <label class="toggle towns-toggle"><input type="checkbox" id="show-towns" checked> <span data-i18n="page.showTowns">Show towns</span></label>
+    </div>
+  </section>
+
+  <section class="detail collapsible" id="detail" hidden>
+    <h2 id="detail-title"></h2>
+    <div class="chips" id="chips"></div>
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+    <div class="chart-legend" id="chart-legend"></div>
+    <p class="note" data-i18n="page.note">
+      The <b>bars</b> show how much precipitation falls in each month (right axis, in mm). The <b>lines</b> show the average
+      temperature of each month (left axis, in °C). All values are averages over 1991-2020.
+    </p>
+  </section>
+
+  <section class="legend-section collapsible" id="zones">
+    <h2 data-i18n="page.zonesTitle">The climate zones</h2>
+    <p data-i18n="page.zones">
+      Every zone has a code. The <b>first letter</b> is the main group. The other letters tell you more about
+      when it rains (s: dry summer, w: dry winter, f: no dry season) and how warm the summer is (a: hot, b: warm, c: cool, d: very cold winter).
+      Click a zone to read more.
+    </p>
+    <div id="legend"></div>
+    <p class="legend-text" id="legend-text"></p>
+  </section>
+  <section class="tree-section collapsible" id="tree">
+    <h2 data-i18n="page.treeTitle">How is the climate zone decided?</h2>
+    <p data-i18n="page.treeIntro">
+      The climate zone follows from a series of yes/no questions about temperature and precipitation. Start at the left
+      and follow the thick blue line: it shows the answers for the place you clicked, with the numbers in each box. The
+      symbols are explained in the table below the tree. <b>Summer</b> is the warmer half of the year: April to September
+      in the northern hemisphere, October to March in the southern hemisphere.
+    </p>
+    <div class="tree-top"><div class="switch small" id="tree-source"></div><span id="tree-result"></span></div>
+    <div class="tree-scroll"><svg id="tree-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <p class="tree-note" id="tree-note"></p>
+    <div class="tree-table-box"><table class="tree-table" id="tree-table"></table></div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="page.footer">
+    Based on the paper <i>Evaluating local climate in global storm-resolving models with the Köppen-Geiger classification</i>
+    by van Heerwaarden, Veerman, et al. Observations: Beck et al., <i>Scientific Data</i> 10, 724 (2023).
+    Models: ICON and IFS-FESOM of the nextGEMS project and Destination Earth. Towns: GeoNames (CC BY 4.0).
+    The maps and charts show 0.1° x 0.1° boxes (about 10 km). The model maps are taken from the model grid point nearest to the centre of each box.
+  </p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="koppen_classes.js"></script>
+<script src="i18n.js"></script>
+<script src="tree.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
