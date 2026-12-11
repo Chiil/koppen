@@ -14,8 +14,9 @@ not here.
 ## Sources
 
 - Paper: van Heerwaarden, Veerman, et al., *Evaluating local climate in global storm-resolving models with the
-  Köppen-Geiger classification*.
-- Observations: Beck et al., *Scientific Data* 10, 724 (2023), 1991-2020 (CC BY 4.0).
+  Köppen-Geiger classification*, submitted, [arXiv:2604.25447](https://arxiv.org/abs/2604.25447).
+- Observations: Beck et al., *Scientific Data* 10, 724 (2023) (CC BY 4.0).
+- All maps and charts show the average climate of 1991-2020, for the observations and for the models.
 - Models: ICON and IFS-FESOM of the nextGEMS project and Destination Earth.
 - Borders: Natural Earth (public domain).
 - Towns: GeoNames (CC BY 4.0).

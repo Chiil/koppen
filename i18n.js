@@ -101,7 +101,8 @@ const STRINGS = {
     'page.intro': `Je kunt naar drie kaarten kijken. De <b>waarnemingen</b> zijn gebaseerd op metingen van weerstations en satellieten.
       <b>ICON</b> en <b>IFS-FESOM</b> zijn twee <b>klimaatmodellen van de nieuwe generatie</b>: computerprogramma's die het weer op de hele planeet simuleren
       met de wetten van de natuurkunde. Deze twee modellen zijn heel gedetailleerd: ze berekenen het weer op een rooster van
-      vakjes van maar ongeveer 5 km breed. Als een model goed is, lijkt zijn kaart op de kaart van de waarnemingen.`,
+      vakjes van maar ongeveer 5 km breed. Als een model goed is, lijkt zijn kaart op de kaart van de waarnemingen.
+      Alle kaarten tonen het <b>gemiddelde klimaat van 1991-2020</b>, gemeten en gesimuleerd.`,
     'page.howTitle': 'Zo werkt de kaart',
     'page.how': `<li>Kies een kaart met de knoppen.</li>
       <li>Beweeg je muis over de kaart om de klimaatzone te zien.</li>
@@ -123,8 +124,9 @@ const STRINGS = {
       wanneer het regent (s: droge zomer, w: droge winter, f: geen droge tijd) en hoe warm de zomer is (a: heet, b: warm,
       c: koel, d: heel koude winter). Klik op een zone om meer te lezen.`,
     'page.copyright': '© 2026 Wageningen University &amp; Research. Gemaakt door Chiel van Heerwaarden.',
-    'page.footer': `Gebaseerd op het artikel <i>Evaluating local climate in global storm-resolving models with the
-      Köppen-Geiger classification</i> door van Heerwaarden, Veerman, et al. Waarnemingen: Beck et al., <i>Scientific Data</i>
+    'page.footer': `Gebaseerd op het artikel <i>Evaluating local climate in global storm-resolving models
+      with the Köppen-Geiger classification</i> door van Heerwaarden, Veerman, et al. (ingediend,
+      <a href="https://arxiv.org/abs/2604.25447">arXiv:2604.25447</a>). Waarnemingen: Beck et al., <i>Scientific Data</i>
       10, 724 (2023). Modellen: ICON en IFS-FESOM van het nextGEMS-project en Destination Earth. Plaatsen: GeoNames (CC BY 4.0).
       De kaarten en grafieken tonen vakjes van 0,1° x 0,1° (ongeveer 10 km). De modelkaarten nemen voor elk vakje het
       roosterpunt van het model dat het dichtst bij het midden van het vakje ligt.`,
