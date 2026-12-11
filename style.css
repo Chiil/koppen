@@ -80,7 +80,6 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 .world-button { display: flex !important; align-items: center; justify-content: center; color: #333; }
 
 .toggle { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #2b5fa8; cursor: pointer; }
-.towns-toggle { margin-left: auto; }
 .toggle input { width: 1.1em; height: 1.1em; accent-color: #2b5fa8; }
 
 /* Town label: the marker is a point at the town; the label sits right of it, or left with class left. */
@@ -96,15 +95,7 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 
 .koppen-layer { image-rendering: pixelated; }
 
-.places { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.places > span:first-child { margin-right: 4px; color: #555; }
-#place-buttons { display: contents; }  /* the buttons wrap one by one, after the label */
-.places button {
-  font: inherit; font-size: 0.9rem; padding: 4px 10px; margin: 2px;
-  border: 1px solid #bbb; border-radius: 999px; background: #fff; cursor: pointer;
-}
-.places button:hover { background: #eef2f7; }
-
+.map-options { margin-top: 10px; display: flex; justify-content: flex-end; }
 .swatch {
   display: inline-block; width: 1.4em; height: 1.4em; border-radius: 4px;
   border: 1px solid rgba(0, 0, 0, 0.4); vertical-align: middle;

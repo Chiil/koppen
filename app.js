@@ -12,7 +12,7 @@ const MONTHS = [...Array(12).keys()];
 let source = 0;
 let chart = null;
 let marker = null;
-let current = null;  // place shown below the map: { lat, lon, place }
+let current = null;  // place shown below the map: { lat, lon }
 let worldLink = null;
 let mapNeedsView = false;  // the page opened with the map box folded
 
@@ -97,9 +97,9 @@ async function climateAt(i, j) {
   });
 }
 
-// Show the zones and climate of a point below the map; place is an entry of LOCATIONS or null.
-async function showLocation(lat, lon, place = null, scroll = true) {
-  current = { lat, lon, place };
+// Show the zones and climate of a point below the map.
+async function showLocation(lat, lon, scroll = true) {
+  current = { lat, lon };
   if (scroll) setCollapsed(document.getElementById('detail'), false);  // a new place opens a folded chart box
   const [i, j] = cellOf(lat, lon);
   const detail = document.getElementById('detail');
@@ -116,8 +116,7 @@ async function showLocation(lat, lon, place = null, scroll = true) {
     return;
   }
   chartParts.forEach(e => { e.hidden = false; });
-  document.getElementById('detail-title').textContent = [place ? `${tr(place, 'name')}:` : '', nearText(lat, lon),
-    `(${formatCoords(lat, lon)})`].filter(Boolean).join(' ');
+  document.getElementById('detail-title').textContent = [nearText(lat, lon), `(${formatCoords(lat, lon)})`].filter(Boolean).join(' ');
 
   document.getElementById('chips').innerHTML = zones.map((z, s) => {
     const wrong = s > 0 && z.code !== zones[0].code;
@@ -228,17 +227,6 @@ function buildLegend() {
       div.appendChild(b);
     });
     legend.appendChild(div);
-  });
-}
-
-function buildPlaces() {
-  const box = document.getElementById('place-buttons');
-  box.innerHTML = '';
-  LOCATIONS.forEach(p => {
-    const b = document.createElement('button');
-    b.textContent = tr(p, 'name');
-    b.onclick = () => { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 3)); showLocation(p.lat, p.lon, p); };
-    box.appendChild(b);
   });
 }
 
@@ -402,9 +390,8 @@ function applyTexts() {
   document.querySelectorAll('section.collapsible').forEach(s => setCollapsed(s, s.classList.contains('collapsed'), false));
   buildLegend();
   buildChartLegend();
-  buildPlaces();
   drawTree();
-  if (current) showLocation(current.lat, current.lon, current.place, false);
+  if (current) showLocation(current.lat, current.lon, false);
   if (townsAttribution) setTownsAttribution();
   map.fire('moveend');  // redraws the graticule labels
 }

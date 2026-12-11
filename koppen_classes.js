@@ -71,14 +71,3 @@ const GROUPS = [
   { letter: 'E', name: 'Polar', text: 'Even the warmest month is colder than 10 °C.', name_nl: 'Poolklimaat', text_nl: 'Zelfs de warmste maand is kouder dan 10 °C.' },
 ];
 
-// Locations of the location panel of the paper (revision/koppen_plot.py), lon in -180..180.
-const LOCATIONS = [
-  { name: 'Rocky Mountains', name_nl: 'Rocky Mountains', lat: 44.9, lon: -110.4 },
-  { name: 'Patagonia', name_nl: 'Patagonië', lat: -41, lon: -67 },
-  { name: 'Amazonia', name_nl: 'Amazonegebied', lat: -3.1, lon: -60 },
-  { name: 'West Africa', name_nl: 'West-Afrika', lat: 13.5, lon: 2.1 },
-  { name: 'Central Europe', name_nl: 'Midden-Europa', lat: 52.5, lon: 13.4 },
-  { name: 'India', name_nl: 'India', lat: 27, lon: 78 },
-  { name: 'Siberia', name_nl: 'Siberië', lat: 62, lon: 118 },
-  { name: 'Central Australia', name_nl: 'Midden-Australië', lat: -25, lon: 130 },
-];

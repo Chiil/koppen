@@ -1,8 +1,9 @@
 // Dutch and English texts. The English texts of the page itself are in index.html (elements with data-i18n) and are
-// read from there at startup; the climate zones and places have their Dutch texts in koppen_classes.js (fields *_nl).
+// read from there at startup; the climate zones have their Dutch texts in koppen_classes.js (fields *_nl).
+// English unless the visitor chose Dutch before.
 let lang = 'en';
 try {
-  lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('nl') ? 'nl' : 'en');
+  if (localStorage.getItem('lang') === 'nl') lang = 'nl';
 } catch (e) { /* no storage: keep English */ }
 
 const STRINGS = {
@@ -108,7 +109,6 @@ const STRINGS = {
       <li>Zit een model goed bij jouw woonplaats? En zo niet: is het daar te warm, te koud, te nat of te droog?</li>`,
     'page.mapTitle': 'Wereldkaart',
     'page.hover': 'Beweeg je muis over de kaart',
-    'page.tryPlaces': 'Probeer deze plekken:',
     'page.showTowns': 'Toon plaatsen',
     'page.note': `De <b>staven</b> laten zien hoeveel neerslag er in elke maand valt (rechteras, in mm). De <b>lijnen</b> laten
       de gemiddelde temperatuur van elke maand zien (linkeras, in °C). Alle waarden zijn gemiddelden over 1991-2020.`,
