@@ -2,9 +2,9 @@
 const RES = 0.1, NLAT = 1800, NLON = 3600, MISSING = -32768;
 const CLASS_TILE = 100, CLIM_TILE = 20;  // cells per tile side (10 and 2 deg)
 const SOURCES = [
-  { name: 'Observations', name_nl: 'Waarnemingen', bar: '#c8c8c8', line: '#333333', dash: [] },
-  { name: 'ICON model', name_nl: 'ICON-model', bar: '#4e8fd0', line: '#1f5fa8', dash: [6, 3] },
-  { name: 'IFS-FESOM model', name_nl: 'IFS-FESOM-model', bar: '#e06666', line: '#b22222', dash: [2, 3] },
+  { name: 'Observations', name_nl: 'Waarnemingen', short: 'Observations', short_nl: 'Waarnemingen', bar: '#c8c8c8', line: '#333333', dash: [] },
+  { name: 'ICON model', name_nl: 'ICON-model', short: 'ICON', bar: '#4e8fd0', line: '#1f5fa8', dash: [6, 3] },
+  { name: 'IFS-FESOM model', name_nl: 'IFS-FESOM-model', short: 'IFS-FESOM', bar: '#e06666', line: '#b22222', dash: [2, 3] },
 ];
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const MONTHS = [...Array(12).keys()];
@@ -212,6 +212,11 @@ function buildLegend() {
   const text = document.getElementById('legend-text');
   legend.innerHTML = '';
   text.innerHTML = '';
+  // Columns: A with B below it, then C, D and E. The A/B column and C share a block, so that B ends level with C.
+  const columns = { A: 0, B: 0, C: 1, D: 2, E: 3 };
+  const div = cls => Object.assign(document.createElement('div'), { className: cls });
+  const pair = legend.appendChild(div('legend-pair'));
+  const cols = [0, 1, 2, 3].map(c => (c < 2 ? pair : legend).appendChild(div('legend-col')));
   GROUPS.forEach(g => {
     const div = document.createElement('div');
     div.className = 'legend-group';
@@ -227,7 +232,7 @@ function buildLegend() {
       };
       div.appendChild(b);
     });
-    legend.appendChild(div);
+    cols[columns[g.letter]].appendChild(div);
   });
 }
 

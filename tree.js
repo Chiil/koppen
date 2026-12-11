@@ -217,7 +217,7 @@ function drawTree() {
   // Table of the symbols, with the numbers of the three sources.
   const table = document.getElementById('tree-table');
   const head = `<tr><th>${t('symbol')}</th><th>${t('meaning')}</th>`
-    + (values ? SOURCES.map((src, s) => `<th class="${s === tree.source ? 'sel' : ''}">${escapeText(tr(src, 'name'))}</th>`).join('') : '')
+    + (values ? SOURCES.map((src, s) => `<th class="src${s === tree.source ? ' sel' : ''}">${escapeText(tr(src, 'short'))}</th>`).join('') : '')
     + '</tr>';
   const body = SYMBOLS.map(([sym, show]) => `<tr><td class="sym">${htmlSub(sym)}</td><td>${t('symbols')[sym]}</td>`
     + (values ? values.map((x, s) => `<td class="num${s === tree.source ? ' sel' : ''}">${x ? show(x) : ''}</td>`).join('') : '')

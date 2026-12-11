@@ -150,9 +150,15 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 .tree-table th { background: #f4f6f9; white-space: nowrap; }
 .tree-table td.sym { font-style: italic; white-space: nowrap; }
 .tree-table td.num { text-align: right; white-space: nowrap; }
+.tree-table th.src { width: 9em; text-align: right; }  /* the three sources equally wide */
 .tree-table .sel { background: #e6eefa; font-weight: 700; }
 
-#legend { display: flex; flex-wrap: wrap; gap: 16px; }
+/* Four columns (A and B, C, D, E); long names wrap within their column. On narrow screens the columns wrap. */
+#legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; align-items: start; gap: 16px 14px; }
+@media (max-width: 760px) { #legend { display: flex; flex-wrap: wrap; } }
+.legend-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.legend-pair { display: flex; gap: 14px; min-width: 0; }  /* the A/B column stretches to the height of C */
+.legend-pair > .legend-col:first-child { justify-content: space-between; }
 .legend-group h3 { font-size: 0.95rem; margin: 0 0 4px; }
 .legend-group button {
   display: flex; align-items: center; gap: 6px; width: 100%;
