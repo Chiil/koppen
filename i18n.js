@@ -99,7 +99,7 @@ const STRINGS = {
       de <b>temperatuur</b> en de <b>neerslag</b> (regen en sneeuw) in elke maand van het jaar.`,
     'page.introTitle': 'Gemeten of gesimuleerd?',
     'page.intro': `Je kunt naar drie kaarten kijken. De <b>waarnemingen</b> zijn gebaseerd op metingen van weerstations en satellieten.
-      <b>ICON</b> en <b>IFS</b> zijn twee <b>klimaatmodellen</b>: computerprogramma's die het weer op de hele planeet simuleren
+      <b>ICON</b> en <b>IFS-FESOM</b> zijn twee <b>klimaatmodellen van de nieuwe generatie</b>: computerprogramma's die het weer op de hele planeet simuleren
       met de wetten van de natuurkunde. Deze twee modellen zijn heel gedetailleerd: ze berekenen het weer op een rooster van
       vakjes van maar ongeveer 5 km breed. Als een model goed is, lijkt zijn kaart op de kaart van de waarnemingen.`,
     'page.howTitle': 'Zo werkt de kaart',

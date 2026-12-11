@@ -4,7 +4,7 @@ const CLASS_TILE = 100, CLIM_TILE = 20;  // cells per tile side (10 and 2 deg)
 const SOURCES = [
   { name: 'Observations', name_nl: 'Waarnemingen', bar: '#c8c8c8', line: '#333333', dash: [] },
   { name: 'ICON model', name_nl: 'ICON-model', bar: '#4e8fd0', line: '#1f5fa8', dash: [6, 3] },
-  { name: 'IFS model', name_nl: 'IFS-model', bar: '#e06666', line: '#b22222', dash: [2, 3] },
+  { name: 'IFS-FESOM model', name_nl: 'IFS-FESOM-model', bar: '#e06666', line: '#b22222', dash: [2, 3] },
 ];
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const MONTHS = [...Array(12).keys()];
