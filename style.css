@@ -70,7 +70,7 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 
 /* The mouse readout keeps to one line, so that the map below never moves; a zone name that does not fit ends in "...". */
 .hover {
-  display: flex; align-items: center; gap: 7px; min-height: 2em; color: #555; font-size: 0.85rem;
+  display: flex; align-items: center; gap: 7px; min-height: 2em; color: #555; font-size: 0.925rem;
   flex: 1 1 320px; min-width: 0; white-space: nowrap; overflow: hidden;
 }
 .hover > * { flex: none; }
