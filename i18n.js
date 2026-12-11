@@ -110,6 +110,7 @@ const STRINGS = {
     'page.mapTitle': 'Wereldkaart',
     'page.hover': 'Beweeg je muis over de kaart',
     'page.showTowns': 'Toon plaatsen',
+    'page.reset': 'Opnieuw beginnen',
     'page.note': `De <b>staven</b> laten zien hoeveel neerslag er in elke maand valt (rechteras, in mm). De <b>lijnen</b> laten
       de gemiddelde temperatuur van elke maand zien (linkeras, in °C). Alle waarden zijn gemiddelden over 1991-2020.`,
     'page.treeTitle': 'Hoe wordt de klimaatzone bepaald?',

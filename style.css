@@ -104,7 +104,12 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 
 .koppen-layer { image-rendering: pixelated; }
 
-.map-options { margin-top: 10px; display: flex; justify-content: flex-end; }
+.map-options { margin-top: 10px; display: flex; justify-content: flex-end; align-items: center; gap: 18px; }
+.reset-button {
+  font: inherit; font-weight: 600; font-size: 0.9rem; padding: 4px 12px; cursor: pointer;
+  border: 2px solid #2b5fa8; border-radius: 8px; background: #fff; color: #2b5fa8;
+}
+.reset-button:hover { background: #e6eefa; }
 .swatch {
   display: inline-block; width: 1.4em; height: 1.4em; border-radius: 4px;
   border: 1px solid rgba(0, 0, 0, 0.4); vertical-align: middle;

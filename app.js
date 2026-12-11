@@ -99,7 +99,7 @@ async function climateAt(i, j) {
 
 // Show the zones and climate of a point below the map.
 async function showLocation(lat, lon, scroll = true) {
-  current = { lat, lon };
+  const mine = current = { lat, lon };
   if (scroll) setCollapsed(document.getElementById('detail'), false);  // a new place opens a folded chart box
   const [i, j] = cellOf(lat, lon);
   const detail = document.getElementById('detail');
@@ -107,6 +107,7 @@ async function showLocation(lat, lon, scroll = true) {
   if (marker) marker.setLatLng([lat, lon]); else marker = L.marker([lat, lon]).addTo(map);
 
   const [zones, clim] = await Promise.all([classesAt(i, j), climateAt(i, j)]);
+  if (current !== mine) return;  // another place was chosen, or the map was reset, while the data loaded
   detail.hidden = false;  // before drawing, so that the chart gets its size
   if (!zones[0] || !clim) {
     document.getElementById('detail-title').textContent = `${formatCoords(lat, lon)}: ${t('seaClick')}`;
@@ -447,6 +448,16 @@ async function init() {
   drawTowns();
   const townBox = document.getElementById('show-towns');
   townBox.onchange = () => { showTowns = townBox.checked; drawTowns(); };
+
+  // Reset: no place selected, and the whole world in view.
+  document.getElementById('reset').onclick = () => {
+    current = null;
+    if (marker) { marker.remove(); marker = null; }
+    document.getElementById('detail').hidden = true;
+    setTreeData(null, null);
+    history.replaceState(null, '', location.pathname + location.search);
+    map.flyToBounds(WORLD, { duration: 0.8 });
+  };
 
   document.querySelectorAll('.toolbar .switch button').forEach(b => {
     b.onclick = () => {
