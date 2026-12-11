@@ -465,7 +465,7 @@ async function init() {
     const where = `<span class="coords">${formatCoords(e.latlng.lat, lon)}</span>`
       + (country ? `<span class="country">${country}</span>` : '');
     hover.innerHTML = where + (z
-      ? `<span class="swatch" style="background:${z.color}"></span><b>${z.code}</b> ${tr(z, 'name')}`
+      ? `<span class="swatch" style="background:${z.color}"></span><b>${z.code}</b><span class="zone-name">${tr(z, 'name')}</span>`
       : t('sea'));
   });
   map.on('mouseout', () => { hoverCell = null; hover.textContent = t('page.hover'); });

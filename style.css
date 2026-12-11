@@ -66,9 +66,15 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
   background: rgba(255, 255, 255, 0.8); padding: 0 3px; border-radius: 3px;
 }
 .country { font-weight: 600; color: #333; margin-right: 6px; }
-.coords { font-variant-numeric: tabular-nums; min-width: 9.5em; color: #333; }
+.coords { font-variant-numeric: tabular-nums; min-width: 8.8em; color: #333; }
 
-.hover { display: flex; align-items: center; gap: 8px; min-height: 2em; color: #555; }
+/* The mouse readout keeps to one line, so that the map below never moves; a zone name that does not fit ends in "...". */
+.hover {
+  display: flex; align-items: center; gap: 7px; min-height: 2em; color: #555; font-size: 0.85rem;
+  flex: 1 1 320px; min-width: 0; white-space: nowrap; overflow: hidden;
+}
+.hover > * { flex: none; }
+.hover > .zone-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 #map {
   height: 560px;
