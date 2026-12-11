@@ -122,6 +122,7 @@ const STRINGS = {
     'page.zones': `Elke zone heeft een code. De <b>eerste letter</b> is de hoofdgroep. De andere letters vertellen meer over
       wanneer het regent (s: droge zomer, w: droge winter, f: geen droge tijd) en hoe warm de zomer is (a: heet, b: warm,
       c: koel, d: heel koude winter). Klik op een zone om meer te lezen.`,
+    'page.copyright': '© 2026 Wageningen University &amp; Research. Gemaakt door Chiel van Heerwaarden.',
     'page.footer': `Gebaseerd op het artikel <i>Evaluating local climate in global storm-resolving models with the
       Köppen-Geiger classification</i> door van Heerwaarden, Veerman, et al. Waarnemingen: Beck et al., <i>Scientific Data</i>
       10, 724 (2023). Modellen: ICON en IFS-FESOM van het nextGEMS-project en Destination Earth. Plaatsen: GeoNames (CC BY 4.0).

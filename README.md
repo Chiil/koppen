@@ -20,3 +20,7 @@ not here.
 - Borders: Natural Earth (public domain).
 - Towns: GeoNames (CC BY 4.0).
 - Map: Leaflet; charts: Chart.js.
+
+## Copyright
+
+© 2026 Wageningen University & Research. Made by Chiel van Heerwaarden. The data sources above keep their own licences.

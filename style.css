@@ -174,3 +174,6 @@ section:not(.collapsed) > h2.fold-only { display: none; }  /* the map box shows 
 .legend-text { min-height: 3em; margin-bottom: 0; }
 
 footer { font-size: 0.85rem; color: #666; padding-bottom: 30px; }
+.copyright { margin: 10px 0 0; }
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 48px; margin-top: 18px; }
+.logos img { display: block; width: auto; }
