@@ -127,9 +127,10 @@ const STRINGS = {
     'page.footer': `Gebaseerd op het artikel <i>Evaluating local climate in global storm-resolving models
       with the Köppen-Geiger classification</i> door van Heerwaarden, Veerman, et al. (ingediend,
       <a href="https://arxiv.org/abs/2604.25447">arXiv:2604.25447</a>). Waarnemingen: Beck et al., <i>Scientific Data</i>
-      10, 724 (2023). Modellen: ICON en IFS-FESOM van het nextGEMS-project en Destination Earth. Plaatsen: GeoNames (CC BY 4.0).
-      De kaarten en grafieken tonen vakjes van 0,1° x 0,1° (ongeveer 10 km). De modelkaarten nemen voor elk vakje het
-      roosterpunt van het model dat het dichtst bij het midden van het vakje ligt.`,
+      10, 724 (2023). Modellen: ICON en IFS-FESOM van nextGEMS en Destination Earth. Plaatsen: GeoNames (CC BY 4.0).
+      De kaarten en grafieken tonen vakjes van 0,1° x 0,1° (ongeveer 10 km). De modelkaarten en -grafieken zijn gemaakt op basis
+      van gegevens van de Europese Unie, met het Destination Earth Platform, maar aangepast door Chiel van Heerwaarden:
+      gemiddeld over 1991–2020, genomen van het roosterpunt dat het dichtst bij het midden van elk vakje ligt, en geclassificeerd.`,
   },
 };
 
